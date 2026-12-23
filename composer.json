@@ -11,5 +11,20 @@
 	],
 	"require": {
 		"getkirby/composer-installer": "^1.1"
+	},
+	"require-dev": {
+		"getkirby/cms": "^5.0 || ^6.0",
+		"phpunit/phpunit": "^10.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"getkirby/composer-installer": true
+		}
+	},
+	"scripts": {
+		"test": "phpunit --do-not-cache-result tests"
+	},
+	"extra": {
+		"kirby-cms-path": false
 	}
 }

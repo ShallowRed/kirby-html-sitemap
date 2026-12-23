@@ -13,13 +13,14 @@ Kirby::plugin('shallowred/html-sitemap', [
   'pagesMethods' => [
     'inSitemap' => function () {
       $ignore = option('shallowred.html-sitemap.ignore', []);
+      $listed = $this->listed();
       if (empty($ignore)) {
-        return $this->listed();
+        return $listed;
       }
       $expression = '/' . A::join(A::map($ignore, function ($item) {
         return '(' . $item . ')';
       }), '|') . '/';
-      return $this->filterBy('url', '!*', $expression);
+      return $listed->filterBy('url', '!*', $expression);
     },
   ],
 ]);
