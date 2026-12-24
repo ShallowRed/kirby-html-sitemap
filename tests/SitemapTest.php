@@ -16,6 +16,8 @@ final class SitemapTest extends TestCase
     return [
       'no ignored page' => [[], ['Services', 'Printing', 'Archive', 'Error']],
       'ignored pages' => [['error', 'archive\/?'], ['Services', 'Printing']],
+      'unescaped slash' => [['services/printing'], ['Services', 'Archive', 'Error']],
+      'escaped slash' => [['services\/printing'], ['Services', 'Archive', 'Error']],
     ];
   }
 

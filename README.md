@@ -47,7 +47,13 @@ composer require {{ your-name }}/{{ plugin-name }}
 
 ## Options
 
-*Document the options and APIs that this plugin offers*
+`shallowred.html-sitemap.ignore` lists the pages to leave out of the sitemap. Each entry is a regular expression, without delimiters, that the plugin compares with the full URL of the page. Slashes work with or without a backslash:
+
+```php
+return [
+  'shallowred.html-sitemap.ignore' => ['/legal$', '/archive/.*'],
+];
+```
 
 ## Development
 
