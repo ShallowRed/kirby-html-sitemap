@@ -47,11 +47,22 @@ composer require {{ your-name }}/{{ plugin-name }}
 
 ## Options
 
-*Document the options and APIs that this plugin offers*
+`shallowred.html-sitemap.ignore` lists the pages to leave out of the sitemap. Each entry is a regular expression, without delimiters, that the plugin compares with the full URL of the page. Slashes work with or without a backslash:
+
+```php
+return [
+  'shallowred.html-sitemap.ignore' => ['/legal$', '/archive/.*'],
+];
+```
 
 ## Development
 
-*Add instructions on how to help working on the plugin (e.g. npm setup, Composer dev dependencies, etc.)*
+```
+composer install
+composer test
+```
+
+To run the tests with Kirby 5, first run `composer update --with 'getkirby/cms:^5.0'`.
 
 ## License
 
